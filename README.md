@@ -38,15 +38,25 @@ the geodesic length is reported. The values use extra decimal precision to make
 small differences visible; they can still be equal when projection distortion
 is negligible at the displayed precision.
 
+## Profile vertical scale
+
+The **Profile** page includes controls for the vertical scale. Select **Set
+exaggeration** to enter a multiplier with up to four decimal places; for
+example, `2.0` doubles the displayed vertical scale. This option is available
+with both PyQtGraph and Matplotlib. Selecting **Same axis scale** sets the
+multiplier to `1.0` and uses equal horizontal and vertical scales in PyQtGraph.
+
 ## Installation
 
-Download `geodesic_profiletool_0.9.7.zip` from the GitHub release and install it
-in QGIS using **Plugins > Manage and Install Plugins > Install from ZIP**.
+Download the plugin ZIP asset from the GitHub release for the version you want
+and install it in QGIS using **Plugins > Manage and Install Plugins > Install from ZIP**.
 
 ## Releases
 
-Pushing a version tag such as `v0.9.7` creates a GitHub Release with a
-QGIS-installable `geodesic_profiletool_0.9.7.zip` asset. The tag version must
+See [CHANGELOG.md](CHANGELOG.md) for the release history.
+
+Pushing a version tag such as `v1.0.0` creates a GitHub Release with a
+QGIS-installable `geodesic_profiletool_1.0.0.zip` asset. The tag version must
 match the plugin version in `metadata.txt`.
 
 Authors: CoPilot GPT-6 Luna - (Original authors: Borys Jurgiel - Patrice Verchere - Etienne Tourigny - Javier Becerra)

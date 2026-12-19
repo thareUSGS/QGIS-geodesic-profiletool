@@ -329,6 +329,7 @@ class ProfileToolCore(QWidget):
             self.dockwidget, self.profiles, self.dockwidget.mdl, self.dockwidget.plotlibrary
         )
         PlottingTool().reScalePlot(self.dockwidget, self.profiles, self.dockwidget.plotlibrary)
+        self.dockwidget.updateAspectScale()
         # create tab with profile xy
         self.dockwidget.updateCoordinateTab()
         # Mouse tracking

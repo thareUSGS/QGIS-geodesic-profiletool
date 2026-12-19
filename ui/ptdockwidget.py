@@ -134,6 +134,8 @@ class PTDockWidget(QDockWidget, FormClass):
         self.profileInterpolationCheckBox.stateChanged.connect(self.refreshPlot)
 
         self.cbSameAxisScale.stateChanged.connect(self._onSameAxisScaleStateChanged)
+        self.cbSetExaggeration.stateChanged.connect(self._onSetExaggerationStateChanged)
+        self.sbExaggeration.valueChanged.connect(self._onExaggerationValueChanged)
 
     # ********************************************************************************
     # init things ****************************************************************
@@ -163,7 +165,6 @@ class PTDockWidget(QDockWidget, FormClass):
             self.checkBox_mpl_tracking.stateChanged.connect(
                 self.profiletoolcore.activateMouseTracking
             )
-            self._onSameAxisScaleStateChanged(self.cbSameAxisScale.checkState())
 
         elif self.plotlibrary == "Matplotlib":
             self.checkBox_mpl_tracking.setEnabled(True)
@@ -179,8 +180,16 @@ class PTDockWidget(QDockWidget, FormClass):
             self.checkBox_mpl_tracking.setCheckState(Qt.CheckState.Unchecked)
             self.checkBox_mpl_tracking.setEnabled(False)
             self.cbSameAxisScale.setCheckState(Qt.CheckState.Unchecked)
+            self.cbSetExaggeration.setCheckState(Qt.CheckState.Unchecked)
 
         self.cbSameAxisScale.setEnabled(self.plotlibrary == "PyQtGraph")
+        self.cbSetExaggeration.setEnabled(
+            self.plotlibrary in ("PyQtGraph", "Matplotlib")
+        )
+        self.sbExaggeration.setEnabled(
+            self.cbSetExaggeration.isEnabled() and self.cbSetExaggeration.isChecked()
+        )
+        self.updateAspectScale()
 
     def addPlotWidget(self, library):
         layout = self.frame_for_plot.layout()
@@ -359,8 +368,43 @@ class PTDockWidget(QDockWidget, FormClass):
         Only supported with PyQtGraph
         """
 
+        if state == Qt.CheckState.Checked:
+            self.cbSetExaggeration.setChecked(False)
+            self.sbExaggeration.setValue(1.0)
+        self.sbExaggeration.setEnabled(
+            self.cbSetExaggeration.isEnabled() and self.cbSetExaggeration.isChecked()
+        )
+        self.updateAspectScale()
+
+    def _onSetExaggerationStateChanged(self, state):
+        if state == Qt.CheckState.Checked:
+            self.cbSameAxisScale.setChecked(False)
+        self.sbExaggeration.setEnabled(
+            self.cbSetExaggeration.isEnabled() and state == Qt.CheckState.Checked
+        )
+        self.updateAspectScale()
+
+    def _onExaggerationValueChanged(self, value):
+        self.updateAspectScale()
+
+    def updateAspectScale(self):
         if self.plotlibrary == "PyQtGraph":
-            self.plotWdg.getViewBox().setAspectLocked(state == Qt.CheckState.Checked)
+            if self.cbSameAxisScale.isChecked():
+                self.plotWdg.getViewBox().setAspectLocked(True, ratio=1.0)
+            elif self.cbSetExaggeration.isChecked():
+                ratio = 1.0 / self.sbExaggeration.value()
+                self.plotWdg.getViewBox().setAspectLocked(True, ratio=ratio)
+            else:
+                self.plotWdg.getViewBox().setAspectLocked(False)
+        elif self.plotlibrary == "Matplotlib" and has_mpl:
+            axes = self.plotWdg.figure.get_axes()[0]
+            if self.cbSameAxisScale.isChecked():
+                axes.set_aspect(1.0, adjustable="box")
+            elif self.cbSetExaggeration.isChecked():
+                axes.set_aspect(self.sbExaggeration.value(), adjustable="box")
+            else:
+                axes.set_aspect("auto")
+            self.plotWdg.draw()
 
     # ********************************************************************************
     # coordinate tab ****************************************************************

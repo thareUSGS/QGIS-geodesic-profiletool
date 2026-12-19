@@ -30,7 +30,7 @@ jobs:
 
           package_root="${RUNNER_TEMP}/qgis-plugin"
           plugin_dir="${package_root}/geodesic_profiletool"
-          archive="${GITHUB_WORKSPACE}/geodesic_profiletool_${version}.zip"
+          archive="${GITHUB_WORKSPACE}/geodesic_profiletool_v${version}.zip"
 
           mkdir -p "$plugin_dir"
           git archive HEAD | tar -x -C "$plugin_dir"

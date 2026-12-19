@@ -316,10 +316,7 @@
                 </spacer>
                </item>
                <item>
-                <widget class="QGroupBox" name="groupBox_profileDistances">
-                 <property name="title">
-                  <string>Distances</string>
-                 </property>
+                <widget class="QWidget" name="profileDistancesWidget" native="true">
                  <layout class="QHBoxLayout" name="horizontalLayout_profileDistances">
                   <property name="spacing">
                    <number>8</number>

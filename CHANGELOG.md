@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.0] - 2026-12-18
+
+- Remove the title and border around the distance readouts while keeping them centered.
+- Include the `v` prefix in versioned release ZIP filenames.
+
 ## [1.0.0] - 2026-12-18
 
 - Add configurable vertical exaggeration for PyQtGraph and Matplotlib.

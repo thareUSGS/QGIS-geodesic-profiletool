@@ -55,8 +55,8 @@ and install it in QGIS using **Plugins > Manage and Install Plugins > Install fr
 
 See [CHANGELOG.md](CHANGELOG.md) for the release history.
 
-Pushing a version tag such as `v1.0.0` creates a GitHub Release with a
-QGIS-installable `geodesic_profiletool_1.0.0.zip` asset. The tag version must
+Pushing a version tag such as `v1.1.0` creates a GitHub Release with a
+QGIS-installable `geodesic_profiletool_v1.1.0.zip` asset. The tag version must
 match the plugin version in `metadata.txt`.
 
 Authors: CoPilot GPT-6 Luna - (Original authors: Borys Jurgiel - Patrice Verchere - Etienne Tourigny - Javier Becerra)

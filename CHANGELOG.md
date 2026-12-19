@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.1] - 2026-12-18
+
+- Fix the Matplotlib plot-library availability check.
+- Prefix release ZIP filenames with `QGIS_`.
+
 ## [1.1.0] - 2026-12-18
 
 - Remove the title and border around the distance readouts while keeping them centered.

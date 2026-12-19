@@ -396,7 +396,7 @@ class PTDockWidget(QDockWidget, FormClass):
                 self.plotWdg.getViewBox().setAspectLocked(True, ratio=ratio)
             else:
                 self.plotWdg.getViewBox().setAspectLocked(False)
-        elif self.plotlibrary == "Matplotlib" and has_mpl:
+        elif self.plotlibrary == "Matplotlib" and matplotlib_loaded:
             axes = self.plotWdg.figure.get_axes()[0]
             if self.cbSameAxisScale.isChecked():
                 axes.set_aspect(1.0, adjustable="box")
